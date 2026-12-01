@@ -207,16 +207,28 @@ export function CopyButton({ text, children }: { text: string; children: React.R
 export function FloatingTelegram() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => setShow(window.scrollY > 500);
+    let typing = false;
+    const on = () => setShow(!typing && window.scrollY > 500);
+    const focus = (e: FocusEvent) => { const t = e.target as HTMLElement | null; typing = !!t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName); on(); };
+    const blur = () => { typing = false; on(); };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    document.addEventListener("focusin", focus);
+    document.addEventListener("focusout", blur);
+    return () => { window.removeEventListener("scroll", on); document.removeEventListener("focusin", focus); document.removeEventListener("focusout", blur); };
   }, []);
   return (
     <a href={TG_BOOK} target="_blank" rel="noreferrer" aria-label="Написать Александре в Telegram"
-      className={`fixed bottom-4 right-4 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-lg glow transition-all duration-500 motion-reduce:transition-none md:hidden ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
+      className={`fixed bottom-3 right-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-lg glow transition-all duration-500 motion-reduce:transition-none md:hidden ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
-      <span aria-hidden>✉</span> Написать Александре
+      <span aria-hidden>✉</span> Написать
     </a>
   );
+}
+
+/** Asks the booking form on the page to prefill a service and scrolls to it. */
+export const BOOK_EVENT = "sever:book";
+export function pickService(service: string) {
+  window.dispatchEvent(new CustomEvent(BOOK_EVENT, { detail: service }));
+  document.getElementById("zapis")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }

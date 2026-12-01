@@ -108,6 +108,18 @@ function Index() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-5 py-10 md:py-16">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl">Что говорят гости</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Скоро здесь будут настоящие отзывы — с разрешения гостей.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <div key={n} className="flex min-h-36 items-center justify-center rounded-3xl border border-dashed border-primary/40 bg-card/50 p-6 text-center text-sm text-muted-foreground">
+              <span>Здесь будет отзыв<br /><span className="font-display text-lg italic text-amber">гостя № {n}</span></span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section id="zapis" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 md:py-16">
         <p className="text-sm uppercase tracking-[0.25em] text-amber">Запись</p>
         <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl">Как записаться</h2>

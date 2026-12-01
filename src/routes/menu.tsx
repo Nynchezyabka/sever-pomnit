@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BookButton, GhostButton, TG_BOOK, meta } from "@/components/site";
+import { BookButton, GhostButton, TG_BOOK, meta, pickService } from "@/components/site";
+import { hasBackendUrl } from "@/lib/cabinet";
 import { groups, rub } from "@/lib/prices";
 import { GiftBuilder } from "@/components/gift";
 import { BookingForm } from "@/components/booking";
@@ -13,6 +14,17 @@ export const Route = createFileRoute("/menu")({
     ),
   component: Menu,
 });
+
+function ServicePick({ name }: { name: string }) {
+  const cls = "inline-flex min-h-10 shrink-0 items-center rounded-full border border-primary/50 px-3 text-sm transition hover:bg-primary/10";
+  const tg = `${TG_BOOK}?text=${encodeURIComponent(`Здравствуйте, Александра! Хочу записаться: ${name}.`)}`;
+  return (
+    <button type="button" className={cls} aria-label={`Записаться: ${name}`}
+      onClick={() => (hasBackendUrl() ? pickService(name) : window.open(tg, "_blank", "noopener"))}>
+      Записаться
+    </button>
+  );
+}
 
 function Menu() {
   return (
@@ -41,12 +53,15 @@ function Menu() {
             <p className="mb-5 text-sm text-muted-foreground">{g.intro}</p>
             <ul className="divide-y divide-border">
               {g.items.map((i) => (
-                <li key={i.name} className="py-3">
+                <li key={i.name} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 py-3">
+                  <div className="min-w-0">
                   <div className="font-medium">{i.name}</div>
                   {i.note && <div className="text-xs text-amber">{i.note}</div>}
                   <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
                     {i.options.map(([d, p]) => <span key={d}>{d} — <span className="text-foreground">{rub(p)}</span></span>)}
                   </div>
+                  </div>
+                  <ServicePick name={i.name} />
                 </li>
               ))}
             </ul>
@@ -81,7 +96,7 @@ function Menu() {
       </section>
       <section className="mx-auto max-w-6xl px-5 pb-8">
         <GiftBuilder />
-        <div id="zapis" className="mt-12 max-w-2xl"><BookingForm /></div>
+        <div id="zapis" className="mt-12 max-w-2xl scroll-mt-24"><BookingForm /></div>
       </section>
     </div>
   );

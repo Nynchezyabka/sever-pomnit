@@ -54,6 +54,16 @@ function Master() {
         </div>
       </section>
 
+      <section className="mt-16">
+        <h2 className="text-3xl sm:text-4xl">Обучение и документы</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Здесь появятся курсы и школы массажа, которые я прошла, и фото дипломов.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <PhotoSlot label="диплом или сертификат" className="aspect-[4/3]" />
+          <PhotoSlot label="диплом или сертификат" className="aspect-[4/3]" />
+          <PhotoSlot label="диплом или сертификат" className="aspect-[4/3]" />
+        </div>
+      </section>
+
       <section className="mt-16 grid gap-6 lg:grid-cols-2">
         <div className="rounded-3xl border bg-card/70 p-5 sm:p-7">
           <h2 className="text-3xl">Когда массаж лучше отложить</h2>

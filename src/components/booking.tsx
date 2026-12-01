@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, hasBackendUrl } from "@/lib/cabinet";
 import { Consent, btn, card, field, lbl } from "@/components/cabinet-ui";
-import { BookButton, CallButton } from "@/components/site";
+import { BOOK_EVENT, BookButton, CallButton } from "@/components/site";
 
 /** Booking request form; without a backend URL it falls back to Telegram and phone buttons. */
 export function BookingForm() {
@@ -9,6 +9,11 @@ export function BookingForm() {
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
   const [enabled, setEnabled] = useState(false);
   useEffect(() => { setEnabled(hasBackendUrl()); }, []);
+  useEffect(() => {
+    const on = (e: Event) => { const v = (e as CustomEvent<string>).detail; setState("idle"); setF((p) => ({ ...p, service: v })); };
+    window.addEventListener(BOOK_EVENT, on);
+    return () => window.removeEventListener(BOOK_EVENT, on);
+  }, []);
   if (!enabled) return <div className={card}><p className="text-muted-foreground">Записаться можно у меня в Telegram или по телефону.</p><div className="mt-4 flex flex-wrap gap-3"><BookButton /><CallButton /></div></div>;
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
